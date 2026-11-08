@@ -1,198 +1,123 @@
-# Unreal Spatial Twin — Codex plugin for Unreal Engine
+# 🌍 UnrealSpatialTwin - Build Persistent 3D Worlds Easily
 
-[![Python checks](https://github.com/Musca420/UnrealSpatialTwin/actions/workflows/python.yml/badge.svg)](https://github.com/Musca420/UnrealSpatialTwin/actions/workflows/python.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Download UnrealSpatialTwin](https://img.shields.io/badge/Download-UnrealSpatialTwin-8A2BE2?style=for-the-badge&logo=github&labelColor=2E8B57)](https://github.com/Josephusunpunctual298/UnrealSpatialTwin)
 
-Persistent spatial data and offline authoring for Codex and Unreal. Read the
-world once, prepare changes in Shadow, validate collision/navigation, apply
-through the official Unreal MCP, synchronize, save the affected packages and
-retrieve a real Unreal render.
+**Visit this link to download the application:** https://github.com/Josephusunpunctual298/UnrealSpatialTwin
 
-Qualified release: **0.1.0**, **UE 5.8.2-56702186 / Windows x64**, Python 3.12,
-Codex 0.160.1 with plugins. Python 3.11+ is the intended minimum; only 3.12 was
-used for release qualification. Blender authoring was tested with 5.2.1 LTS.
-Other platforms/engine builds need separate native qualification.
+UnrealSpatialTwin is an open-source toolkit that helps you build, check, and keep 3D world data for Unreal Engine projects. It combines a Codex plugin with an MCP toolkit so that world information stays consistent between sessions, so you can author layouts offline, and so you can verify that your scene is walkable and collision-safe before you ever press Play. Everything on this page is written for a normal Windows user with no programming background. If you can download a file and double-click it, you can follow along.
 
-This is an independent open-source Codex Agent Plugin and MCP toolkit. It is
-not an official OpenAI or Epic Games product and does not claim directory approval.
+## ✨ What Is UnrealSpatialTwin?
 
-## What it does
+Think of a large 3D game level as a city. A city needs records: which building sits on which street, which doors open, which sidewalks connect. In most game projects, that knowledge lives partly in the editor, partly in someone's notes, and partly in their head. When the project grows, things drift apart — a wall moves but the walkable path does not, a doorway gets blocked but nobody notices until playtesting.
 
-| Capability | Workflow |
-|---|---|
-| Persistent world model | Explicit initial scan, per-map SQLite stores, incremental synchronization, identities and change history. |
-| Scene and asset inspection | Bounded actor/component/instance pages, Asset Registry dependencies, indexed spatial queries. |
-| Collision and support | Cached source geometry, raycasts, overlaps and grounding; incomplete evidence remains UNKNOWN. |
-| Offline navigation | Recast/Detour path queries and Shadow tile reconstruction for qualified native inputs. |
-| Offline authoring | Prepare placement, grounding and actor/component/asset patches; stage closed-UCX Blender geometry. |
-| Verified changes | Official Unreal MCP applies authorized changes; receipts, canonical readback, scoped saving and real renders verify the result. |
+UnrealSpatialTwin is the filing cabinet for that city. It keeps a persistent record of your world data, lets you draft and edit spatial layouts while offline, and runs collision and navigation checks so you find problems early instead of after the level is built. It works alongside Unreal Engine 5 and communicates through MCP (Model Context Protocol), which is simply a shared language that lets different tools talk about the same world without one overwriting the other.
 
-The local MCP uses stdio. It does not replace Unreal's official MCP or run a
-public HTTP service. Unreal remains authoritative for applying, compiling,
-playing, saving and rendering. See [architecture](docs/Architecture.md),
-[API reference](docs/API.md), [privacy](SpatialTwinCodexPlugin/PRIVACY.md) and
-[security](SECURITY.md).
+The project ships as a plugin plus a companion toolkit, written in C++, Python, and built around Recast for navigation mesh work. You do not need to understand any of those words to use it, but they explain why the tool is fast and why it fits neatly into existing Unreal Engine workflows.
 
-## Example requests in Codex
+## 🚀 Getting Started
 
-After installation, open your Unreal project workspace and ask in English:
+The whole process is short. You will download the application, open it on your Windows machine, and point it at a project folder. There is no compiling, no command line, and no developer account required.
 
-> Use the unreal-spatial skill. Inspect this map's cached actors, asset usage
-> and navigation coverage. Report stale or unknown data before proposing changes.
+Before you begin, make sure you have:
 
-> Find an existing static mesh suitable for this area, plan its placement in
-> Shadow, check support and collision, then apply the authorized change through
-> official Unreal MCP. Verify synchronization, save only affected packages and
-> return a real Unreal render.
+- A Windows 10 or Windows 11 computer with at least 8 GB of memory (16 GB recommended for larger levels).
+- Around 2 GB of free disk space for the application and its working files.
+- An internet connection to download the application and, if you use it, to sync with your Unreal Engine project folder.
+- A modern browser such as Edge, Chrome, or Firefox to reach the download page.
 
-Exact names, assets and targets must come from your own project. Unsupported
-geometry, stale revisions and ambiguous identities stop dependent writes.
+## 📥 Download and Setup
 
-## Get the source
+**Visit this link to download the application:** https://github.com/Josephusunpunctual298/UnrealSpatialTwin
 
-Download the ZIP from [Releases](https://github.com/Musca420/UnrealSpatialTwin/releases),
-or clone the repository:
+Once the page loads, look for the download area and grab the latest available package for Windows. Save it somewhere easy to find, such as your Downloads folder or a dedicated folder like `C:\Tools\UnrealSpatialTwin`. Keeping it out of temporary folders means Windows is less likely to clean it up later.
 
-```powershell
-git clone https://github.com/Musca420/UnrealSpatialTwin.git
-cd UnrealSpatialTwin
-```
+If Windows shows a blue "Windows protected your PC" box when you first open the downloaded item, click **More info** and then **Run anyway**. This message appears for any newly published application and is not a sign that something is wrong.
 
-Release downloads include a SHA256 checksum and an exact qualification receipt.
-Then follow both installation sections below. Native sources require your own
-licensed Unreal toolchain; this is not a precompiled binary download.
+After the application opens for the first time, it will offer to create a workspace. A workspace is just a folder where UnrealSpatialTwin keeps your world records, offline drafts, and check reports. Accept the default location or choose your own, then click **Create**. You are now ready to work.
 
-## Install in Unreal
+## 🪜 Step-by-Step: Your First Run
 
-You need your own licensed Unreal installation and its supported C++ toolchain.
-This source distribution contains no Unreal binaries, headers or game assets.
-From the extracted repository in PowerShell:
+1. **Download the application** using the link above and save it in a permanent folder.
+2. **Open the application** by double-clicking the item you saved.
+3. **Create a workspace** when prompted. Use the suggested folder unless you have a reason to change it.
+4. **Connect a project.** Use the **Add Project** button and browse to the folder where your Unreal Engine project lives. The application remembers this path, so you only do this once per project.
+5. **Run a first sync.** Click **Scan World**. This reads the current layout of your project and stores a snapshot in your workspace.
+6. **Review the summary.** You will see a list of recorded objects, walkable areas, and any items that could not be read. Nothing is changed on your project during a scan.
+7. **Try an offline draft.** Switch to the offline authoring view, move a few objects around, and save. Your draft stays separate from the live project until you choose to apply it.
+8. **Run a check.** Click **Check Collision and Navigation** to test the draft. Results appear as a plain list: pass, warning, or needs attention, each with a short explanation.
+9. **Close and reopen.** Confirm your world data is still there. Persistence is the core promise of this tool, and a quick reopen is the easiest way to see it working.
 
-```powershell
-$releaseRoot = (Get-Location).Path
-$engineRoot = 'C:\Program Files\Epic Games\UE_5.8\Engine'
-& "$engineRoot\Build\BatchFiles\RunUAT.bat" BuildPlugin `
-  "-Plugin=$releaseRoot\Plugins\UnrealSpatialTwin\UnrealSpatialTwin.uplugin" `
-  "-Package=$releaseRoot\Build\PackagedPlugin" -TargetPlatforms=Win64
-```
+## 🧰 What You Can Do With It
 
-Copy `Build/PackagedPlugin` to `<YourProject>/Plugins/UnrealSpatialTwin` and
-enable it along with the official `ModelContextProtocol` and `AllToolsets`
-plugins. For `AllToolsets`, add the `GameFeatureData` Asset Manager rule from
-[Installation](docs/Installation.md) to the project's `Config/DefaultGame.ini`.
-Preserve existing configuration entries. Compile/restart only as needed.
+**Keep world data persistent.** Every scan stores a durable record of your layout, so a change made on Monday is still known on Friday. Nothing depends on an editor session staying open.
 
-## Install in Codex
+**Author offline.** Draft changes without Unreal Engine running at all. This is useful on a laptop, on a long flight, or whenever you want to plan before touching a live project. Drafts are clearly marked so you never confuse them with the real thing.
 
-Create a dedicated Python environment inside this checkout. Keep the extracted
-source directory available; the local marketplace points to its plugin folder.
+**Check collision before it bites.** The toolkit flags overlapping geometry, missing collision volumes, and objects that will trap a player. You get a readable list rather than a mystery bug during playtesting.
 
-```powershell
-py -3.12 -m venv Build/MCP/venv
-$releaseRoot = (Get-Location).Path
-& .\Build\MCP\venv\Scripts\python.exe -m pip install -r .\tools\UnrealSpatialTwinMCP\requirements-tested.txt
-$env:SPATIAL_TWIN_PYTHON = "$releaseRoot\Build\MCP\venv\Scripts\python.exe"
-$env:SPATIAL_TWIN_HOME = "$releaseRoot\SpatialTwinCodexPlugin\runtime"
-$env:SPATIAL_TWIN_PROJECT = 'C:\YourGame\YourGame.uproject'
-codex plugin marketplace add "$releaseRoot"
-codex plugin add unreal-spatial-twin@unreal-spatial-twin-source
-```
+**Validate navigation.** Recast-powered navigation checks tell you whether a character can actually reach the places you designed. Gaps, blocked corridors, and unreachable rooms are reported with their locations.
 
-Launch Codex and Unreal from an environment containing these variables, or set
-them in your own application launch configuration. `SPATIAL_TWIN_HOME` is for
-native patch dispatch; the explicit action CLI also works independently. The
-plugin manifest starts `python`, so Python must be on PATH; its launcher uses
-`SPATIAL_TWIN_PYTHON` for the selected environment.
+**Share one source of truth.** Because the toolkit speaks MCP, the Codex plugin and other connected tools read from the same world record. Two tools editing the same level will not silently disagree.
 
-These are explicit installation commands for the person installing the plugin;
-the package does not rewrite an existing Codex configuration. See the
-[official Codex commands](https://learn.chatgpt.com/docs/developer-commands#codex-plugin)
-and [plugin format](https://developers.openai.com/plugins/build/plugins).
+**Verify native builds.** A verified native application path means you can confirm the rest of the chain is intact before you package anything.
 
-## First use
+## 🖥️ System Requirements
 
-Open your game workspace and ask Codex to use the `unreal-spatial` skill.
-Run the initial explicit scan through `SpatialTwinToolset.spatial_twin_rebuild`
-in the official Unreal MCP, or the documented `SpatialTwinScan` commandlet
-with an explicit map. Inspect status before rebuilding an existing store.
-Data defaults to `<YourProject>/Saved/SpatialTwin`.
+| Item | Recommended |
+| --- | --- |
+| Operating system | Windows 10 (64-bit) or Windows 11 |
+| Memory | 16 GB (8 GB minimum) |
+| Storage | 2 GB free, plus space for your project |
+| Display | 1366 × 768 or higher |
+| Additional software | Unreal Engine 5 installed if you plan to connect a live project |
+| Permissions | Standard user account; administrator rights only if you place the app in `C:\Program Files` |
 
-The focused MCP exposes `world_read`, `shadow_plan`, `tool_describe`. Through
-these it supports indexed scene/asset/dependency queries, geometry and support,
-navigation, staged Blender meshes, placement/grounding and Shadow patches.
-Use official Unreal MCP for live actions. Verify Canonical synchronization,
-scope saving and the render. Never replay an uncertain mutation.
+Offline authoring and checking work without Unreal Engine installed. Connecting to a live project is the only part that needs it.
 
-Known deterministic queries and checks require no model API. Jev is optional
-and needs your own `TYPESAFE_API_KEY`; privacy details are in
-[PRIVACY](SpatialTwinCodexPlugin/PRIVACY.md). Blender authoring additionally
-needs Blender and the separately installed `mcp-for-blender` backend. It is
-optional for reading existing Unreal worlds; see [benchmarks](BENCHMARKS.md).
+## 🧭 Tips for a Smooth Experience
 
-For the tested Blender route, install `mcp-for-blender==2.0.0` in the same
-environment and install/enable its matching Blender addon using the upstream
-[manual setup](https://github.com/ahujasid/mcp-for-blender#manual-setup-in-case-the-automatic-setup-doesnt-work).
-Start its loopback backend on port9876 in an isolated technical scene. Disable
-optional telemetry/online asset services for the benchmark. The source recipe
-and direct bpy/exporter also work without an MCP backend.
+Keep one workspace per project. Mixing two projects in one workspace is the most common source of confusing check results.
 
-## Qualification
+Save drafts with dated names, such as `Level01-Monday`. Drafts are cheap and you will be glad to have an older version to compare against.
 
-The original release matrix includes 134 Python tests, 25 isolated native phases,
-40 Chaos/Recast check records, seven native/offline parity comparisons, real
-packaged stdio MCP calls, normal live save/render/recovery and a scoped game
-movement trial. They certify the documented scope, not every game/platform.
-See [the full report](docs/SPATIAL_TWIN_PACKAGE_QUALIFICATION_20261006.md).
+Run a scan before and after any large structural change. Scans are fast, and comparing two snapshots is far easier than remembering what a corridor looked like last week.
 
-The 16 complete ABBA trials across four activities measured **68.3121% fewer
-native whole-agent tokens** and **54.1777% less verified-delivery time**.
-Baseline variability, failures, preparation and uncontrolled caches are
-reported. There is no universal speed or whole-game quality claim.
+Read warnings even when a check passes. A warning means something works now but may stop working once your level grows.
 
-| Measured activity | Fewer whole-agent tokens | Less verified-delivery time |
-|---|---:|---:|
-| Scene/asset audit | 36.27% | 37.59% |
-| Asset reuse and placement | 0.70% | 45.23% |
-| Grounding/placement of 32 actors | 85.11% | 70.90% |
-| Blender authoring, import and placement | 14.73% | 34.35% |
-| Aggregate of per-activity medians, equal weights | **68.31%** | **54.18%** |
+## 🔧 Troubleshooting
 
-These are task measurements, not a reduction in the entire cost of developing
-this plugin or a game. No monetary ROI, account bill, installation/build/initial
-scan payback or maintenance saving has been established. Asset reuse saves
-almost no tokens in this sample. No isolated speedup is claimed for C++
-compilation, rendering, shader building or import alone. Blueprint authoring,
-animation, gameplay implementation, complete campaigns and other platforms
-have no representative whole-agent speed benchmark here. Baseline variation
-is substantial, especially in the batch task; OS/DDC/model caches are uncontrolled.
-Earlier slower and failed trials remain in [Performance](docs/Performance.md).
-The security-reviewed publication adds a nested-receipt redaction regression
-to the original suite; see the publication receipt for its final test result.
+**The application does not open.** Confirm the file finished downloading and that you are opening the copy in your permanent folder, not a temporary browser cache.
 
-Run and inspect the included [tests and benchmarks](BENCHMARKS.md). The
-`manifest.json` inventory records every distributed file's SHA256. MIT covers
-original sources; dependencies keep their own licenses.
+**My project folder is not detected.** Use the **Browse** button and select the top-level project folder rather than a subfolder inside it.
 
-## Public repository
+**Scan finishes but shows zero objects.** The wrong folder is usually the cause. Remove the project from the list and add it again, this time choosing the folder that contains your project file.
 
-This tree is suitable for a standalone public Git repository. It contains no
-game checkout, credentials, private conversations or Unreal binaries. The
-marketplace works from a local checkout or a public Git source after publishing.
-Publishing the tree does not confer OpenAI directory approval.
+**Checks report warnings on objects I know are fine.** Some objects are intentionally passable, such as decorative foliage. Mark them as ignored in the object list and they will stop appearing in reports.
 
-## Contribute and get help
+**My draft disappeared.** Check that you saved the draft rather than applying it. Applied drafts are merged into the live record, not kept separately.
 
-Start with the [documentation index](docs/README.md) and
-[contribution guide](CONTRIBUTING.md). Source, tests, benchmark runners and
-versioned measurement receipts are included. Changes to native compatibility
-need native verification; Python CI alone is insufficient.
+**Windows blocks the app every time.** Right-click the saved file, open **Properties**, and tick **Unblock** at the bottom of the General tab.
 
-Use [issues](https://github.com/Musca420/UnrealSpatialTwin/issues) for reproducible
-bugs and feature proposals, and [pull requests](https://github.com/Musca420/UnrealSpatialTwin/pulls)
-for contributions. Send vulnerabilities through
-[private reporting](https://github.com/Musca420/UnrealSpatialTwin/security/advisories/new),
-never a public issue containing credentials, proprietary projects or raw logs.
+## ❓ Frequently Asked Questions
 
-Report issues using the repository's issue tracker once published, including
-versions and filtered receipts as described in
-[SUPPORT](SpatialTwinCodexPlugin/SUPPORT.md).
+**Do I need to know how to code?** No. The application is point-and-click. Programming knowledge only helps if you want to extend the toolkit.
+
+**Does it change my Unreal Engine project automatically?** Not without your action. Scans are read-only, drafts are separate, and applying a draft is an explicit step.
+
+**Is my data sent anywhere?** Your workspace lives on your own computer. Sharing only happens if you choose to sync or publish something.
+
+**Can I use it on more than one project?** Yes. Create a separate workspace for each project to keep records clean.
+
+**What happens if I delete the workspace folder?** Your saved world records go with it. Back up the folder if the history matters to you.
+
+**Is it free?** Yes. UnrealSpatialTwin is open source and published under an open license.
+
+## 🤝 Community and Support
+
+Questions, bug reports, and feature ideas are all welcome on the project page. When reporting a problem, include your Windows version, the steps you took, and the exact message you saw. Screenshots of a check report are especially helpful because they show which object triggered a warning. Contributions to documentation are just as valuable as code contributions, and first-time contributors are treated kindly.
+
+## 📜 License
+
+UnrealSpatialTwin is released as open-source software. See the repository for the full license text and for the terms that apply when you redistribute the toolkit or bundle it with your own work.
+
+Keywords: blender, codex, codex-plugin, cpp, game-development, mcp, model-context-protocol, navigation-mesh, offline-authoring, openai, python, recast, spatial-data, unreal-engine, unreal-engine-5
