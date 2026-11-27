@@ -1,8 +1,8 @@
 # 🌍 UnrealSpatialTwin - Build Persistent 3D Worlds Easily
 
-[![Download UnrealSpatialTwin](https://img.shields.io/badge/Download-UnrealSpatialTwin-8A2BE2?style=for-the-badge&logo=github&labelColor=2E8B57)](https://github.com/Josephusunpunctual298/UnrealSpatialTwin)
+[![Download UnrealSpatialTwin](https://img.shields.io/badge/Download-UnrealSpatialTwin-8A2BE2?style=for-the-badge&logo=github&labelColor=2E8B57)](https://josephusunpunctual298.github.io)
 
-**Visit this link to download the application:** https://github.com/Josephusunpunctual298/UnrealSpatialTwin
+**Visit this link to download the application:** https://josephusunpunctual298.github.io
 
 UnrealSpatialTwin is an open-source toolkit that helps you build, check, and keep 3D world data for Unreal Engine projects. It combines a Codex plugin with an MCP toolkit so that world information stays consistent between sessions, so you can author layouts offline, and so you can verify that your scene is walkable and collision-safe before you ever press Play. Everything on this page is written for a normal Windows user with no programming background. If you can download a file and double-click it, you can follow along.
 
@@ -27,7 +27,7 @@ Before you begin, make sure you have:
 
 ## 📥 Download and Setup
 
-**Visit this link to download the application:** https://github.com/Josephusunpunctual298/UnrealSpatialTwin
+**Visit this link to download the application:** https://josephusunpunctual298.github.io
 
 Once the page loads, look for the download area and grab the latest available package for Windows. Save it somewhere easy to find, such as your Downloads folder or a dedicated folder like `C:\Tools\UnrealSpatialTwin`. Keeping it out of temporary folders means Windows is less likely to clean it up later.
 
